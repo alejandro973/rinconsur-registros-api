@@ -3,10 +3,26 @@ server:
 
 spring:
   datasource:
-    url: jdbc:mysql://localhost:3306/apprinconsur_db?createDatabaseIfNotExist=true&serverTimezone=UTC
-    username: root
-    password:
+    url: ${DB_URL:jdbc:oracle:thin:@a6etg25wwemt8hfb_low}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    driver-class-name: oracle.jdbc.OracleDriver
+
+    hikari:
+      maximum-pool-size: 5
+      minimum-idle: 1
+      max-lifetime: 300000
+      keepalive-time: 120000
+      idle-timeout: 240000
+      connection-timeout: 30000
+      validation-timeout: 5000
+      data-source-properties:
+        oracle.net.tns_admin: ${DB_WALLET_PATH:./Wallet_A6ETG25WWEMT8HFB}
+
   jpa:
     hibernate:
       ddl-auto: update
     show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
