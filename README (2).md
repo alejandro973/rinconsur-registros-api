@@ -165,13 +165,6 @@ La entidad `AccesoRegistro` se almacena en la tabla `registros_remotos`.
 
 La configuración actual de JPA utiliza `ddl-auto: update`, por lo que Hibernate puede actualizar el esquema de acuerdo con las entidades. Para ambientes productivos, se recomienda administrar los cambios de esquema de forma controlada.
 
-## 🔒 Seguridad y configuración sensible
-
-- No publicar archivos Oracle Wallet.
-- No incluir contraseñas de Oracle ni secretos JWT en el repositorio.
-- Mantener un `.env.example` con valores ficticios o vacíos.
-- Utilizar variables de entorno o un gestor de secretos para la configuración real.
-- Configurar HTTPS y las políticas de acceso adecuadas en producción.
 
 ## 📄 Repositorio
 
